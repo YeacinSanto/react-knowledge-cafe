@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
+import Blog from '../Blog/Blog';
 
-const Blogs = () => {
+const Blogs = ({handleAddtoBookMark,handleMarkAsRead}) => {
 
-    const [blogs,setBlogs] = useState([]);
+    const[blogs,setBlogs] = useState([]);
     useEffect(()=>{
         fetch('blogs.json')
         .then(res=>res.json())
@@ -10,8 +11,15 @@ const Blogs = () => {
     },[])
 
     return (
-        <div>
+        <div className='md:w-2/3'>
             
+            {
+                blogs.map(blog=>
+                    <Blog 
+                    handleMarkAsRead = {handleMarkAsRead}
+                    blog={blog} 
+                    handleAddtoBookMark={handleAddtoBookMark}></Blog>)
+            }
         </div>
     );
 };
